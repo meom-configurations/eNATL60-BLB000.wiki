@@ -2,7 +2,14 @@
 
 ***
 
-## **Code version**
+## **Code**
+### NEMO 
+#### version
+#### CPP keys
+#### Compilation options
+### XIOS 
+#### version
+#### Compilation options
 
 ***
 
