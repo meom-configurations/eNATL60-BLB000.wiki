@@ -1,4 +1,4 @@
-# eNATL60-BLB000 set up
+# eNATL60-BLB000 specification Sheet
 
 ## [[Namelist Review|namelist_review]]
 
