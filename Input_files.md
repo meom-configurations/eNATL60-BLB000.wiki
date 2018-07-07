@@ -1,4 +1,4 @@
-# Input files used in the eNATL60-BLB000 experiment
+# eNATL60-BLB000 input files
   On this page, as a minimum we give the name of input files and their origin/history
 ## Coordinates
  * Created from ORCA12 coordinates, with nesting tools and a refinement of 5. The first guess file was created somehow wider than the final file, in order to be able to fit the boundaries of the domain.
