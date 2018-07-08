@@ -42,5 +42,53 @@ will be on, it is likely as this will produce 'drying' of some model cells ( Is 
  * rn_hrnf = 15 ! we use to have 10m but 15m is OK.
  * rn_avt_rnf = 1.e-3  ! We use to have 2.e-3 [ I think it is better ! ]
 
+ **namsbc_apr**
+ * need to set this block if we choose to use atmospheric pressure forcing
+ * ln_apr_obc : not sure this is still valid with BDY ???
+
+ **namsbc_ssr**
+ * rn_deds = -100. ! After a lot of discussion with Anne-Marie, the state of the art for setting this *piston velocity* is not to consider the thickness of the first layer. We use to have -166.67 mm/day, in other words : 0.006 days/mm ==> 60 days/10meter ( considered as medium SSS restoring by S. Griffies in his nomenclature). -100 is 0.01 days/mm, ==> 100 days for 10 meters. 
+
+  **IMPORTANT**: in NATL60-CJM165, _we do not have_ SSS restoring !  I think that if we decide to put some, we need to use the DRAKKAR version of SSS restoring where a filtering is node on the model field before computing the model-observation mismatch. Otherwise this will likely reduce the surface variability...
+ * rn_sss_bnd = 4.0 : If we are going to use SSS restoring, a toping of the restoring term is needed. 4 mm is rather standard. 
+
+ **namlbc**
+ * rn_shlat = 2. (no slip) : In NATL60-CJM165 we had rn_shlat=0 ( free slip condition). Despite the fact that with increasing horizontal resolution, one day we will be able to resolve coastal boundary layer and have a true no-slip condition, I am not sure that at 1/60 we can afford to have no-slip everywhere... We know that the effect of no-slip on model solution is to decrease DWBC, and to enhance overshooting of the Gulf Stream, for instance. Further more, using UBS advection scheme, we do not know how this lateral boundary condition is really taken into account. When using vector form advection scheme, the shlat is used in the boundary condition for the vorticity equation in dynvor. Need more investigation ? (Florian ? ) 
+
+ **nambdy**
+ * nb_bdy = 2 . OK Baltic is closed !
+ *cn_ice_lim : I think that LIM3 bdy are working and they should be used (better representation of fresh water inflow from the Arctic and Hudson Bay). **NOTE:** I put a ticket for a bug fix for nemo_3.6 with respect to these ice bdy when using LIM2 data at the boundary. Not sure it has been taken into account, but the fix is in DRAKKAR version.
+ *ln_vol =.true. Volume control is desactivated when using time-splitting for the free-surface. There is a piece of code by Claude Talandier and Jerome to fix this, but pragmatically, when using flather bdy condition on SSH, the volume drift is controled by the SSH at the boundary, which is satisfactory.
+
+ **nambfr**
+ * ln_bfr2d=.false. Using a localy enhance bottom friction ( *eg* Gibraltar, some sills...) may help the overflow... But probably requires some testing ...
+
+ **nambbl**
+ * nn_bbl_ldf  =  1 . So we use diffusive bbl. In the DRAKKAR code, we have a different test for activating bbl when using zps. With the santard code, we probably have too much bottom diffusion, everywhere. NATL60-CJM165 used the DRAKKAR code.
+
+ **namtra_adv_mle**
+ * ln_mle    = .false. Switch off Fox-Kemper parametrization. **YES** :(
+
+ **namtra_ldf**
+ * ln_traldf_lap    =  .false. 
+ * ln_traldf_bilap  =  .false. 
+  
+  We let UBS doing the diffusion. OK
+
+ **namtra_dmp**
+ * tradmp   =  .false. No TS restoring at all. We might need downstream of Gibraltar if the MSW  is really too shalow in the NATL.
+
+ **namdyn_adv**
+ * ln_dynadv_ubs = .true. . OK so nn_dynkeg is irrelevant ( not used). 
+ * ln_dynzad_zts =.false.  : This may be important with 300 levels ? No idea how it works, nor if used in UBS scheme.
+
+ **nam_vvl**
+ * ln_vvl_zstar = .true. YES !
+
+ **namdyn_vor**
+ * ln_dynvor_een_old = .true. YES. With UBS een scheme is only used for the coriolis term. Using the *new* version (with Ducousso mask correction) leads to a strong overshoot of the GS... in ORCA025 ... But what about NATL60. (In CJM165 we also used the old dynvor scheme).
+
+ **namdyn_hpg**
+ * ln_hpg_sco  = .true. YES, mandatory with VVL 
 
 ## [namelist_ice](CONFIGS/EXP000/namelist_ice_all.f90) review
