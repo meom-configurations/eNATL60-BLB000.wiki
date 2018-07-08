@@ -91,4 +91,32 @@ will be on, it is likely as this will produce 'drying' of some model cells ( Is 
  **namdyn_hpg**
  * ln_hpg_sco  = .true. YES, mandatory with VVL 
 
+ **namdyn_ldf**
+ * ln_dynldf_lap    =  .false.  
+ * ln_dynldf_bilap  =  .false. 
+   
+As for tracers, we let UBS do the dissipation of small scale. However, we may consider adding a sponge layer near the boundaries, if necessary. Bernard thinks about having a small background viscosity (bilap) in order to reduce the noise produced by UBS.  In NATL60-CJM165, the noise is not that strong ... So what ? In case of adding this background visco, which value ?
+
+ **namzdf**
+ * ln_zdfevd   = .true.  Yes !
+ * nn_evdm     =    0      ! #LOLO?  evd apply on tracer (=0) or on tracer and momentum (=1)
+ * rn_avevd    =  10.      ! #LOLO?   evd mixing coefficient [m2/s]
+  
+  2 last questions are always a point of discussion. Thierry advocates always for nn_evdm=1 but Gurvan, now think it is better not to mix momemtum.... The rn_avevd = 10. is the standard value in DRAKKAR. No clear sensitivity performed around this value. Laurent Debreu once commented that there should be a time-step dependency on this value (in the frame of Amandine Deklerke phd). 
+
+ **namzdf_tke**
+ * rn_ebb = 60 Why not 67.83 as suggested ? 
+ * nn_etau = 1    I think that the tke namelist should be reviewed by some experts.  Jerome, Gurvan ? 
+
+ **namzdt_tmx**
+  Do we use this param in the run without explicit tides ?
+
+ **namzdf_tms_new**
+  Or do we use Casimir param ?
+
+ **namobs**
+  Shall we consider to use the OBS operator with enact-ensemble, or jason2 (data are ready). Need to assess cost. Data volume is not bigger that original data set ( resolution independent). 
+
+
+
 ## [namelist_ice](CONFIGS/EXP000/namelist_ice_all.f90) review
