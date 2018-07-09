@@ -135,7 +135,10 @@ As for tracers, we let UBS do the dissipation of small scale. However, we may co
 
  **namiceitd**
  * no differences
- 
+
+ **namicedyn**
+ * rn_pstar = 3.0e+04 ( instead of 2.0e+04) 
+
  **namicehdf**
  * no differences
 
@@ -149,8 +152,6 @@ As for tracers, we let UBS do the dissipation of small scale. However, we may co
  **namiceitdme**
  * no differences
 
-**namicedyn**
-*rn_pstar = 3.0e+04 ( instead of 2.0e+04) 
 
-** 
+
 
