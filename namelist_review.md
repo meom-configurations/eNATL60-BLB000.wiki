@@ -123,3 +123,34 @@ As for tracers, we let UBS do the dissipation of small scale. However, we may co
 
 
 ## [namelist_ice](../blob/master/CONFIG/eNATL60-BLB000/EXP00/namelist_ice_all.f90) review
+ * In this run  we work with LIM3 hence we have no references for this ice model at this high resolution. However, we have an EORCA12 run with lim3, whose namelist_ice setting were shared and discussed with Claude and Camille. The analysis below is just a comparison of the 2 namelists, the actual one corresponding to ORCA1 I presume.
+
+ * On the other hand Claude and Camille implemented lateral melting (provided by Clement Rousset) in order to improve (or fix) a weird problem of ice thickness in marginal ice areas. [improvement achieved, but pb not fully resolved].
+
+ **namicerun**
+ * no differences
+
+ **namiceini**
+ * ln_iceini_file : Drakkar version where the initial ice condition can be specified via a file. May be a good choice to have GLORYS12 initial conditions ?
+
+ **namiceitd**
+ * no differences
+ 
+ **namicehdf**
+ * no differences
+
+ **namicethd**
+ * rn_maxfrzb =0. instead of 1. but likely to be irrelevant as ln_frazil=.false.
+ * rn_cdsn  ? ( This parameter is no more in  EORCA12)
+
+ **namicesal**
+ * no differences
+
+ **namiceitdme**
+ * no differences
+
+**namicedyn**
+*rn_pstar = 3.0e+04 ( instead of 2.0e+04) 
+
+** 
+
