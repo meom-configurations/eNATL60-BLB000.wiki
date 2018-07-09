@@ -1,4 +1,4 @@
-## [namelist_oce](CONFIGS/EXP000/namelist_oce_all.f90) review
+## [namelist_oce](../blob/master/CONFIG/EXP000/namelist_oce_all.f90) review
  **namrun**
  * automatisation of nn_no, ln_rstart
  * use cn_ocerst_indir and cn_ocerst_outdir  individual segments.
@@ -119,4 +119,4 @@ As for tracers, we let UBS do the dissipation of small scale. However, we may co
 
 
 
-## [namelist_ice](CONFIGS/EXP000/namelist_ice_all.f90) review
+## [namelist_ice](../blob/master/CONFIG/EXP000/namelist_ice_all.f90) review
