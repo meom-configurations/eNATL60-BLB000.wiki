@@ -35,7 +35,7 @@ will be on, it is likely as this will produce 'drying' of some model cells ( Is 
  * ln_qsr_2bd  : 2 band Jerlov law for light penetration. It assumes a constant (space/time) attenuation depth corresponding to clear water for the first band and and an exponential decay for the second band.
  * ln_qsr_rgb : again a 2 band penetration law. First band is the same than in Jerlov law (penetration depth of 0.35 m, constant) But for the second band, the attenuation is computed differently for Red Green and Blue (RGB) as a function of the surface chlorophyll  concentration. (Hence the need for an external file for chlorophyll climatology).
 
-    Although  more realistic, this parametrisation tends to give a warm bias on the SST in period of bloom. Mercator proposed a mix of the 2 schemes (2bd and rgb), mainly based on 2bd, but in which the 2nd band attenuation depth is computed from the chlorophyll concentration (Murtugudde xxxx).  This is already implemented in some ORCA12 drakkar runs, and gave better results.
+    Although  more realistic, this parametrisation tends to give a warm bias on the SST in period of bloom. Mercator proposed a mix of the 2 schemes (2bd and rgb), mainly based on 2bd, but in which the 2nd band attenuation depth is computed from the chlorophyll concentration (Murtugudde , J. Climate, 15, 470–486, 2002.).  This is already implemented in some ORCA12 drakkar runs, and gave better results.
 
  **namsbc_rnf**
  * ln_rnf_mouth = **.true.**  ! In general we add and extra vertical mixing where the runoff is applied (as a precip) on the first layer of the model. ==>
