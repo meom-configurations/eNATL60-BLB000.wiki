@@ -47,7 +47,7 @@ will be on, it is likely as this will produce 'drying' of some model cells ( Is 
  * ln_apr_obc : not sure this is still valid with BDY ???
 
  **namsbc_ssr**
- * rn_deds = -100. ! After a lot of discussion with Anne-Marie, the state of the art for setting this *piston velocity* is not to consider the thickness of the first layer. We use to have -166.67 mm/day, in other words : 0.006 days/mm ==> 60 days/10meter ( considered as medium SSS restoring by S. Griffies in his nomenclature). -100 is 0.01 days/mm, ==> 100 days for 10 meters. 
+ * rn_deds = -100. ! After a lot of discussion with Anne-Marie, the state of the art for setting this *piston velocity* is not to consider the thickness of the first layer. We use to have -166.67 mm/day, in other words : 0.006 days/mm ==> 300 days/50meter (considered as medium SSS restoring by S. Griffies in his nomenclature 50/(300) m/day ). -100 is 0.01 days/mm, ==> 500 days for 50 meters. 
 
   **IMPORTANT**: in NATL60-CJM165, _we do not have_ SSS restoring !  I think that if we decide to put some, we need to use the DRAKKAR version of SSS restoring where a filtering is node on the model field before computing the model-observation mismatch. Otherwise this will likely reduce the surface variability...
  * rn_sss_bnd = 4.0 : If we are going to use SSS restoring, a toping of the restoring term is needed. 4 mm is rather standard. 
