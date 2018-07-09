@@ -108,6 +108,9 @@ As for tracers, we let UBS do the dissipation of small scale. However, we may co
  * rn_ebb = 60 Why not 67.83 as suggested ? 
  * nn_etau = 1    I think that the tke namelist should be reviewed by some experts.  Jerome, Gurvan ? 
 
+ **namzdf_ddm**
+ * We never used this double diffusion parametrization. No ideas if it works at high resolution and no ideas of the effects. NATL60-CJM165 was not using ddm.
+
  **namzdt_tmx**
   Do we use this param in the run without explicit tides ?
 
