@@ -26,6 +26,8 @@
         also save vertical diffusion coefficient, it might be of interest also in the spinup phase.
     
 
+***
+
 2.[file_def_nemo-lim](../blob/master/CONFIG/eNATL60-BLB000/EXP00/file_def_nemo-lim.xml)
 ## **General parameters** 
  * Same general comments than for the ocean.
