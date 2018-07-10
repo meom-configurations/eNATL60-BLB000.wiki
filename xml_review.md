@@ -31,3 +31,4 @@
  * Same general comments than for the ocean.
 ## **Daily output**
  * **icemod** : iceconc, icevolu, snowvol.  I think that this is the very minimum. Ice velocities should be important too, and may be some ice fluxes. On the other hand, also check that all these variables are well masked, and correspond to what we want. I notice that no information on ice-categories are saved ...
+   * I use to call LIM3 output with the suffix icemod3 in order not to clearly separate LIM2 and LIM3 output.
