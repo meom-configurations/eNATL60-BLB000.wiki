@@ -1,6 +1,6 @@
 # Surface Boundary Conditions
 ## Atmospheric
-  * CORE bulk formulae with DFS5.2 forcing.
+  * CORE bulk formulae with [DFS5.2 forcing](https://www.drakkar-ocean.eu/publications/reports/report_DFS5v3_April2016.pdf).
   * Pressure forcing ?? [need ECMWF MSL fields!]
 
 ## Runoff
