@@ -1,4 +1,4 @@
-## [namelist_oce](../blob/master/CONFIG/eNATL60-BLB000/EXP00/namelist_oce_all.f90) review
+## [namelist_oce](../blob/master/CONFIG/eNATL60-BLB000/EXP00/NAMELIST_OCE_ALL.f90) review
  **namrun**
  * automatisation of nn_no, ln_rstart
  * use cn_ocerst_indir and cn_ocerst_outdir  individual segments.
@@ -122,7 +122,7 @@ As for tracers, we let UBS do the dissipation of small scale. However, we may co
 
 
 
-## [namelist_ice](../blob/master/CONFIG/eNATL60-BLB000/EXP00/namelist_ice_all.f90) review
+## [namelist_ice](../blob/master/CONFIG/eNATL60-BLB000/EXP00/NAMELIST_ICE_ALL.f90) review
  * In this run  we work with LIM3 hence we have no references for this ice model at this high resolution. However, we have an EORCA12 run with lim3, whose namelist_ice setting were shared and discussed with Claude and Camille. The analysis below is just a comparison of the 2 namelists, the actual one corresponding to ORCA1 I presume.
 
  * On the other hand Claude and Camille implemented lateral melting (provided by Clement Rousset) in order to improve (or fix) a weird problem of ice thickness in marginal ice areas. [improvement achieved, but pb not fully resolved].
