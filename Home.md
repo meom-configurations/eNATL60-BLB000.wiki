@@ -1,1 +1,1 @@
-Welcome to the eNATL60-BLB000 wiki!
+[[img/Logo_eNatl60.png |alt=eNatl60]]
